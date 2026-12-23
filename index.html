@@ -69,6 +69,12 @@ section h2{font-size:34px;color:var(--gold);margin:0 0 18px;text-align:center}
 .facts li{padding:5px 0;border-bottom:1px dashed var(--plum2)}
 .facts b{color:var(--cream)}
 .studio img{width:240px;margin:0 0 12px}
+.rm{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rmc{background:var(--plum);border:3px solid var(--k);padding:18px 20px;border-radius:4px}
+.rmc h3{margin:0 0 8px;color:var(--k);font-size:20px}
+.rmc ul{margin:0;padding-left:18px}.rmc li{margin:3px 0;font-size:16px}.rmc li::marker{color:var(--k)}
+.promise{max-width:760px;margin:22px auto 0;text-align:center;color:var(--gold);font-family:'Pixelify Sans',monospace;font-size:19px}
+.note{text-align:center;color:var(--mut);font-size:14px;margin-top:6px}
 footer{border-top:2px solid var(--plum2);padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
 html:not([lang=pt]) [data-pt]{display:none!important}
 html[lang=pt] [data-en]{display:none!important}
@@ -81,6 +87,7 @@ html[lang=pt] [data-en]{display:none!important}
     <a class="logo" href="#top"><img src="assets/madhex.png" alt="MadHex Studio"></a>
     <nav>
       <a class="hide-sm" href="#game"><span data-en>Game</span><span data-pt>Jogo</span></a>
+      <a class="hide-sm" href="#roadmap">Roadmap</a>
       <a class="hide-sm" href="#press"><span data-en>Press kit</span><span data-pt>Imprensa</span></a>
       <a href="#contact"><span data-en>Contact</span><span data-pt>Contato</span></a>
     </nav>
@@ -97,7 +104,7 @@ html[lang=pt] [data-en]{display:none!important}
       <span data-pt>Arrume sua mochila, veja seu cavaleiro lutar sozinho e corra contra três rivais até o castelo!</span>
     </p>
     <div class="btns">
-      <span class="btn"><span data-en>Coming soon to Steam</span><span data-pt>Em breve na Steam</span></span>
+      <span class="btn"><span data-en>Coming soon to Steam</span><span data-pt>Em breve na Steam</span><small><span data-en>Early Access</span><span data-pt>Acesso Antecipado</span></small></span>
       <a class="btn alt" href="#trailer"><span data-en>▶ Watch the trailer</span><span data-pt>▶ Ver o trailer</span></a>
     </div>
     </div>
@@ -154,6 +161,33 @@ html[lang=pt] [data-en]{display:none!important}
   </div>
 </section>
 
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <p class="lead"><span data-en>Backpack Knights launches in <b>Early Access</b>: the game is complete and fun today, and we'll keep growing it together with the players.</span><span data-pt>Backpack Knights será lançado em <b>Acesso Antecipado</b>: o jogo já é completo e divertido, e vamos continuar crescendo junto com os jogadores.</span></p>
+    <div class="rm">
+      <div class="rmc" style="--k:#7bd389"><h3>✅ <span data-en>Available now</span><span data-pt>Disponível agora</span></h3><ul>
+        <li><span data-en>12-stage solo journeys against 3 rivals</span><span data-pt>Jornada solo de 12 etapas contra 3 rivais</span></li>
+        <li><span data-en>4 knights, 100+ items, events and catastrophes</span><span data-pt>4 cavaleiros, 100+ itens, eventos e catástrofes</span></li>
+        <li><span data-en>Ranked leagues, crowns and 130+ achievements</span><span data-pt>Ranqueada, coroas e 130+ conquistas</span></li>
+        <li><span data-en>Star Shop with cosmetics</span><span data-pt>Loja de Estrelas com cosméticos</span></li></ul></div>
+      <div class="rmc" style="--k:#ffcf4a"><h3>🔜 <span data-en>Next update · free</span><span data-pt>Próximo update · grátis</span></h3><ul>
+        <li><span data-en>Asynchronous PvP: battle backpacks from real players</span><span data-pt>PvP assíncrono: enfrente mochilas de jogadores reais</span></li>
+        <li><span data-en>Steam achievements and cloud saves</span><span data-pt>Conquistas da Steam e save na nuvem</span></li></ul></div>
+      <div class="rmc" style="--k:#6aa9ff"><h3>🛠️ <span data-en>Planned · free</span><span data-pt>Planejado · grátis</span></h3><ul>
+        <li><span data-en>New items, bags, events and catastrophes</span><span data-pt>Novos itens, mochilas, eventos e catástrofes</span></li>
+        <li><span data-en>Daily challenge with a daily leaderboard</span><span data-pt>Desafio diário com placar do dia</span></li>
+        <li><span data-en>New music</span><span data-pt>Novas músicas</span></li></ul></div>
+      <div class="rmc" style="--k:#b98cff"><h3>💡 <span data-en>Ideas we're exploring</span><span data-pt>Ideias em estudo</span></h3><ul>
+        <li><span data-en>A 5th knight with a new playstyle</span><span data-pt>Um 5º cavaleiro com novo estilo de jogo</span></li>
+        <li><span data-en>Steam Deck and controller support</span><span data-pt>Suporte a Steam Deck e controle</span></li>
+        <li><span data-en>Optional cosmetic packs and a Supporter Pack</span><span data-pt>Pacotes opcionais de cosméticos e Pacote de Apoiador</span></li></ul></div>
+    </div>
+    <p class="promise"><span data-en>Our promise: everything that changes the gameplay comes free for everyone. Paid extras are cosmetic or bonus content only — never an advantage.</span><span data-pt>Nossa promessa: todo conteúdo que muda o jogo chega de graça para todos. Extras pagos são só visuais ou bônus — nunca vantagem.</span></p>
+    <p class="note"><span data-en>Plans may change based on community feedback.</span><span data-pt>Os planos podem mudar conforme o retorno da comunidade.</span></p>
+  </div>
+</section>
+
 <section id="press">
   <div class="wrap two">
     <div class="box">
@@ -161,7 +195,7 @@ html[lang=pt] [data-en]{display:none!important}
       <ul class="facts">
         <li><b><span data-en>Developer</span><span data-pt>Desenvolvedora</span>:</b> MadHex Studio</li>
         <li><b><span data-en>Platform</span><span data-pt>Plataforma</span>:</b> PC (Steam)</li>
-        <li><b><span data-en>Release</span><span data-pt>Lançamento</span>:</b> <span data-en>Coming soon</span><span data-pt>Em breve</span></li>
+        <li><b><span data-en>Release</span><span data-pt>Lançamento</span>:</b> <span data-en>Coming soon (Early Access)</span><span data-pt>Em breve (Acesso Antecipado)</span></li>
         <li><b><span data-en>Genre</span><span data-pt>Gênero</span>:</b> Auto-battler, roguelite, <span data-en>strategy</span><span data-pt>estratégia</span></li>
         <li><b><span data-en>Languages</span><span data-pt>Idiomas</span>:</b> English, Português</li>
       </ul>
