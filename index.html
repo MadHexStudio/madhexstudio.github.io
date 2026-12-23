@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MadHex Studio — Backpack Knights</title>
+<meta name="description" content="MadHex Studio is a small indie game studio from Brazil. Our first game: Backpack Knights, a cozy pixel-art auto-battler about packing your backpack and racing to the castle.">
+<meta property="og:title" content="Backpack Knights — MadHex Studio">
+<meta property="og:description" content="Pack your backpack, watch your knight fight on its own, and race three rivals to the castle.">
+<meta property="og:image" content="assets/capsule.jpg">
+<link rel="icon" href="assets/madhex.png">
+<style>
+@font-face{font-family:'Pixelify Sans';src:url(assets/fonts/PixelifySans-Medium.ttf) format('truetype');font-display:swap}
+:root{--night:#1a1424;--plum:#2b1d2e;--plum2:#3a2840;--gold:#ffcf4a;--cream:#fff4d6;--pink:#ff4fa3;--green:#7bd389;--ink:#e9ddf2;--mut:#b7a6c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3,.px{font-family:'Pixelify Sans',monospace;font-weight:500;letter-spacing:.02em}
+a{color:var(--gold)}
+img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+/* topo */
+header{position:sticky;top:0;z-index:10;background:#1a1424e8;backdrop-filter:blur(6px);border-bottom:2px solid var(--plum2)}
+header .wrap{display:flex;align-items:center;gap:22px;height:64px}
+header .logo img{height:34px}
+nav{display:flex;gap:18px;margin-left:auto;font-family:'Pixelify Sans',monospace}
+nav a{color:var(--cream);text-decoration:none;font-size:17px}
+nav a:hover{color:var(--gold)}
+.lang{display:flex;border:2px solid var(--plum2);border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);font:16px 'Pixelify Sans',monospace;padding:4px 10px;cursor:pointer}
+.lang button.on{background:var(--plum2);color:var(--gold)}
+/* destaque */
+.hero{position:relative;background:var(--night) url(assets/hero.jpg) center top/auto 560px no-repeat;image-rendering:pixelated;min-height:720px;display:flex}
+.hero::after{content:'';position:absolute;inset:0;height:560px;background:linear-gradient(180deg,#1a142470 0%,#1a142400 25%,#1a142400 70%,#1a1424 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:34px 22px 36px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.hero .bot{display:flex;flex-direction:column;align-items:center}
+.hero .bk{width:min(560px,86vw);image-rendering:pixelated;filter:drop-shadow(0 6px 0 #0006)}
+.tag{font-size:20px;color:var(--cream);margin:10px 0 18px;max-width:640px;text-shadow:0 2px 0 #0008}
+.btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-block;font:20px 'Pixelify Sans',monospace;padding:10px 22px;text-decoration:none;color:var(--plum);background:var(--gold);box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--plum),0 6px 0 6px #0005;border-radius:2px}
+.btn.alt{background:var(--plum2);color:var(--cream)}
+.btn small{display:block;font-size:13px;opacity:.8;margin-top:-2px}
+section{padding:64px 0}
+section h2{font-size:34px;color:var(--gold);margin:0 0 18px;text-align:center}
+.lead{max-width:760px;margin:0 auto 34px;text-align:center;color:var(--cream);font-size:18px}
+/* trailer */
+.video{max-width:960px;margin:0 auto;border:4px solid var(--cream);box-shadow:0 0 0 4px var(--plum),0 16px 40px #0008;background:#000}
+.video video{width:100%;display:block;aspect-ratio:16/9}
+/* recursos */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--plum);border:2px solid var(--plum2);padding:20px;border-radius:4px}
+.card h3{margin:0 0 6px;color:var(--gold);font-size:21px}
+.card p{margin:0;color:var(--ink);font-size:16px}
+.knights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.kn{padding:14px 16px;border-left:6px solid var(--c);background:var(--plum)}
+.kn b{font-family:'Pixelify Sans',monospace;font-weight:500;font-size:19px;color:var(--c)}
+.kn span{display:block;color:var(--mut);font-size:15px}
+/* imagens */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.shots img{border:3px solid var(--plum2);cursor:zoom-in;transition:transform .15s}
+.shots img:hover{transform:scale(1.02);border-color:var(--gold)}
+#lb{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb img{max-height:92vh;border:4px solid var(--cream)}
+/* imprensa e estúdio */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.box{background:var(--plum);border:2px solid var(--plum2);padding:26px;border-radius:4px}
+.box h3{margin:0 0 10px;color:var(--gold);font-size:24px}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:5px 0;border-bottom:1px dashed var(--plum2)}
+.facts b{color:var(--cream)}
+.studio img{width:240px;margin:0 0 12px}
+footer{border-top:2px solid var(--plum2);padding:26px 0;color:var(--mut);font-size:14px;text-align:center}
+html:not([lang=pt]) [data-pt]{display:none!important}
+html[lang=pt] [data-en]{display:none!important}
+@media (max-width:760px){nav a.hide-sm{display:none}.two{grid-template-columns:1fr}.hero{min-height:640px;background-size:auto 460px}.hero::after{height:460px}section{padding:46px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/madhex.png" alt="MadHex Studio"></a>
+    <nav>
+      <a class="hide-sm" href="#game"><span data-en>Game</span><span data-pt>Jogo</span></a>
+      <a class="hide-sm" href="#press"><span data-en>Press kit</span><span data-pt>Imprensa</span></a>
+      <a href="#contact"><span data-en>Contact</span><span data-pt>Contato</span></a>
+    </nav>
+    <div class="lang"><button data-l="en">EN</button><button data-l="pt">PT</button></div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <img class="bk" src="assets/bk_logo.png" alt="Backpack Knights">
+    <div class="bot">
+    <p class="tag">
+      <span data-en>Pack your backpack, watch your knight fight on its own, and race three rivals to the castle!</span>
+      <span data-pt>Arrume sua mochila, veja seu cavaleiro lutar sozinho e corra contra três rivais até o castelo!</span>
+    </p>
+    <div class="btns">
+      <span class="btn"><span data-en>Coming soon to Steam</span><span data-pt>Em breve na Steam</span></span>
+      <a class="btn alt" href="#trailer"><span data-en>▶ Watch the trailer</span><span data-pt>▶ Ver o trailer</span></a>
+    </div>
+    </div>
+  </div>
+</div>
+
+<section id="trailer">
+  <div class="wrap">
+    <div class="video">
+      <video id="vid" controls preload="metadata" poster="assets/poster.jpg" playsinline>
+        <source src="assets/trailer_en.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <h2><span data-en>Every item matters. Every square counts.</span><span data-pt>Cada item importa. Cada quadradinho conta.</span></h2>
+    <p class="lead">
+      <span data-en>Backpack Knights is a cozy pixel-art auto-battler about smart packing. Buy items, fit them into your backpack like a puzzle, and send your knight into battle. Swords swing, shields block and potions pop all on their own. Your job is to build the backpack that wins.</span>
+      <span data-pt>Backpack Knights é um auto battler fofo em pixel art sobre arrumar bem a mochila. Compre itens, encaixe tudo como um quebra-cabeça e mande seu cavaleiro para a luta. Espadas, escudos e poções agem sozinhos. Seu trabalho é montar a mochila que vence.</span>
+    </p>
+    <div class="feats">
+      <div class="card"><h3>🎒 <span data-en>Pack smart</span><span data-pt>Arrume com estratégia</span></h3>
+        <p><span data-en>Items work better side by side. Rotate, combine neighbors and find the combo.</span><span data-pt>Itens ficam mais fortes lado a lado. Gire, combine vizinhos e ache o combo.</span></p></div>
+      <div class="card"><h3>⭐ <span data-en>Evolve your gear</span><span data-pt>Evolua seus itens</span></h3>
+        <p><span data-en>Three copies become one stronger item, up to ★★★★★, with special attributes.</span><span data-pt>Três cópias viram um item mais forte, até ★★★★★, com atributos especiais.</span></p></div>
+      <div class="card"><h3>🗺️ <span data-en>Race to the castle</span><span data-pt>Corra até o castelo</span></h3>
+        <p><span data-en>12 stages on a map, rivals, events, merchants… and a dragon.</span><span data-pt>12 etapas num mapa, rivais, eventos, mercadores… e um dragão.</span></p></div>
+      <div class="card"><h3>🏆 <span data-en>Climb the ranks</span><span data-pt>Suba no rank</span></h3>
+        <p><span data-en>Leagues from Bronze to Legendary, achievements and a Star Shop full of cosmetics.</span><span data-pt>Ligas do Bronze ao Lendário, conquistas e uma Loja de Estrelas cheia de cosméticos.</span></p></div>
+    </div>
+    <div class="knights">
+      <div class="kn" style="--c:#6aa9ff"><b>Sir Bran</b><span data-en>The Blue Shield — block and fury</span><span data-pt>O Escudo Azul — bloqueio e fúria</span></div>
+      <div class="kn" style="--c:#7bd389"><b>Sir Rob</b><span data-en>The Green Archer — luck and crits</span><span data-pt>O Arqueiro Verde — sorte e críticos</span></div>
+      <div class="kn" style="--c:#b98cff"><b>Sir Malak</b><span data-en>The Purple Alchemist — poison and potions</span><span data-pt>O Alquimista Roxo — veneno e poções</span></div>
+      <div class="kn" style="--c:#ff7a6a"><b>Sir Firen</b><span data-en>The Red Flame — mana and heat</span><span data-pt>A Chama Vermelha — mana e calor</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots" style="background:#160f1e">
+  <div class="wrap">
+    <h2><span data-en>Screenshots</span><span data-pt>Imagens</span></h2>
+    <div class="shots">
+      <img src="assets/shots/01_backpack.jpg" alt="Backpack" >
+      <img src="assets/shots/02_battle.jpg" alt="Battle" >
+      <img src="assets/shots/03_map.jpg" alt="Map" >
+      <img src="assets/shots/05_event_bard.jpg" alt="Event" >
+      <img src="assets/shots/07_catastrophe.jpg" alt="Catastrophe" >
+      <img src="assets/shots/08_knights.jpg" alt="Knights" >
+    </div>
+  </div>
+</section>
+
+<section id="press">
+  <div class="wrap two">
+    <div class="box">
+      <h3><span data-en>Press kit</span><span data-pt>Kit de imprensa</span></h3>
+      <ul class="facts">
+        <li><b><span data-en>Developer</span><span data-pt>Desenvolvedora</span>:</b> MadHex Studio</li>
+        <li><b><span data-en>Platform</span><span data-pt>Plataforma</span>:</b> PC (Steam)</li>
+        <li><b><span data-en>Release</span><span data-pt>Lançamento</span>:</b> <span data-en>Coming soon</span><span data-pt>Em breve</span></li>
+        <li><b><span data-en>Genre</span><span data-pt>Gênero</span>:</b> Auto-battler, roguelite, <span data-en>strategy</span><span data-pt>estratégia</span></li>
+        <li><b><span data-en>Languages</span><span data-pt>Idiomas</span>:</b> English, Português</li>
+      </ul>
+      <p><span data-en>Logos, capsules, screenshots and descriptions — free to use in coverage of the game.</span><span data-pt>Logos, capsules, imagens e descrições — livres para usar em matérias e vídeos sobre o jogo.</span></p>
+      <a class="btn" href="assets/BackpackKnights_PressKit.zip" download><span data-en>Download press kit</span><span data-pt>Baixar kit de imprensa</span><small>.zip · 2 MB</small></a>
+    </div>
+    <div class="box studio" id="contact">
+      <img src="assets/madhex.png" alt="MadHex Studio">
+      <h3><span data-en>About the studio</span><span data-pt>Sobre o estúdio</span></h3>
+      <p><span data-en>MadHex Studio is a small indie studio from Brazil, made by two friends, Daniel and Felipe, who love games — and want to make the ones they'd love to play.</span><span data-pt>A MadHex Studio é um pequeno estúdio indie do Brasil, feito por dois amigos, Daniel e Felipe, que amam jogos — e querem criar os jogos que adorariam jogar.</span></p>
+      <p><b><span data-en>Contact</span><span data-pt>Contato</span>:</b> <a href="mailto:madhexstudio01@gmail.com">madhexstudio01@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 MadHex Studio · Backpack Knights · <span data-en>Made in Brazil</span><span data-pt>Feito no Brasil</span> 🇧🇷</footer>
+<div id="lb"><img alt=""></div>
+
+<script>
+(function () {
+  var html = document.documentElement, vid = document.getElementById('vid');
+  function setLang(l) {
+    html.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
+    var src = 'assets/trailer_' + l + '.mp4';
+    if (vid.currentSrc.indexOf(src) < 0) { vid.querySelector('source').src = src; vid.load(); }
+    try { localStorage.setItem('mh-lang', l); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('mh-lang'); } catch (e) {}
+  setLang(saved || ((navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en'));
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+  var lb = document.getElementById('lb');
+  document.querySelectorAll('.shots img').forEach(function (i) { i.onclick = function () { lb.firstChild.src = i.src; lb.style.display = 'flex'; }; });
+  lb.onclick = function () { lb.style.display = 'none'; };
+})();
+</script>
+</body>
+</html>
